@@ -1,0 +1,16 @@
+﻿.venv/
+.env
+__pycache__/
+*.py[cod]
+*.log
+.pytest_cache/
+.mypy_cache/
+.vscode/
+.idea/
+.DS_Store
+
+data/uploads/*
+data/extracted/*
+data/image_cache/*
+data/vector_store/*
+data/database/*

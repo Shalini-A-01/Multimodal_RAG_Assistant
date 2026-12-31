@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimodal AI Workspace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark">M</span>
+            <span>Multimodal AI</span>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="section-label">WORKSPACE</div>
+            <div class="nav-item active">Documents & Knowledge</div>
+        </div>
+
+        <div class="document-section">
+            <div class="section-label">YOUR DOCUMENTS</div>
+            <div id="fileList" class="file-list">
+                <p class="empty">No documents uploaded yet.</p>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <span class="online-dot"></span>
+            Your private AI workspace
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <div class="section-label">DOCUMENT INTELLIGENCE</div>
+                <h2>AI Knowledge Assistant</h2>
+            </div>
+            <div class="system-status">
+                <span class="online-dot"></span> System online
+            </div>
+        </header>
+
+        <section class="intro">
+            <div>
+                <div class="section-label">YOUR DOCUMENTS, UNDERSTOOD</div>
+                <h1>Ask. Explore. <span>Understand.</span></h1>
+                <p>Explore information, discover insights and get answers from your uploaded documents.</p>
+            </div>
+        </section>
+
+        <section class="workspace">
+
+            <aside class="upload-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Knowledge sources</h3>
+                        <p>Add files to your workspace</p>
+                    </div>
+                    <span class="count-label">FILES</span>
+                </div>
+
+                <label class="dropzone" for="fileInput">
+                    <div class="upload-symbol">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/>
+                        </svg>
+                    </div>
+                    <h4>Upload documents</h4>
+                    <p>Click to browse your computer</p>
+                    <span>PDF | PNG | JPG | DOCX | PPTX | XLSX | TXT</span>
+                </label>
+
+                <input type="file" id="fileInput" multiple hidden
+                    accept=".pdf,.png,.jpg,.jpeg,.docx,.pptx,.xlsx,.txt">
+
+                <div class="upload-note">
+                    <span class="online-dot"></span>
+                    Your files are processed in your workspace.
+                </div>
+            </aside>
+
+            <section class="chat-panel">
+
+                <div class="chat-heading">
+                    <div class="assistant-identity">
+                        <div class="assistant-avatar">AI</div>
+                        <div>
+                            <h3>AI Assistant</h3>
+                            <p>Ask questions about your uploaded files</p>
+                        </div>
+                    </div>
+                    <span class="model-label">POWERED BY GROQ</span>
+                </div>
+
+                <div id="chatMessages" class="chat-messages">
+                    <div class="welcome-message">
+                        <div class="welcome-avatar">AI</div>
+                        <h3>How can I help you today?</h3>
+                        <p>Upload your documents and ask me to explain concepts, find information or analyse their contents.</p>
+                        <div class="suggestion-grid">
+                            <button type="button" class="suggestion-card" data-question="Summarize the uploaded document.">
+                                <span>✦</span> Summarize a document
+                            </button>
+                            <button type="button" class="suggestion-card" data-question="Explain the important concepts in this document.">
+                                <span>◈</span> Explain key concepts
+                            </button>
+                            <button type="button" class="suggestion-card" data-question="Find the important data, tables and charts in this document.">
+                                <span>▤</span> Analyse charts and data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="chatForm" class="chat-input">
+                    <input
+                        id="questionInput"
+                        type="text"
+                        placeholder="Ask anything about your documents..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" aria-label="Send message">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 19V5m-7 7 7-7 7 7"/>
+                        </svg>
+                    </button>
+                </form>
+
+                <p class="chat-disclaimer">Answers are generated using your uploaded document content.</p>
+
+            </section>
+        </section>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
+
